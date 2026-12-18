@@ -1,0 +1,691 @@
+/* =========================================================
+   Wedding Invitation & Troll Prank - Mobile-First Styles
+   ========================================================= */
+
+:root {
+  --cream-bg: #faf6f0;
+  --cream-deep: #f1e8da;
+  --paper: #fffdf9;
+  --gold-light: #e5ca99;
+  --gold: #c59b5f;
+  --gold-dark: #9e7438;
+  --ink: #3c2f23;
+  --ink-soft: #6f5d4b;
+  --wax: #b8843b;
+  --wax-deep: #8c5e20;
+  --troll-bg-1: #ff4d4d;
+  --troll-bg-2: #ff9f1c;
+  --troll-accent: #ffe600;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body {
+  width: 100%;
+  min-height: 100dvh;
+  overflow-x: hidden;
+  font-family: "Be Vietnam Pro", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background-color: var(--cream-bg);
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* =========================================================
+   LAYER 1: LUXURY WEDDING INVITATION
+   ========================================================= */
+.wedding-layer {
+  position: relative;
+  min-height: 100dvh;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: max(20px, env(safe-area-inset-top)) 18px max(24px, env(safe-area-inset-bottom));
+  background:
+    radial-gradient(circle at 50% 50%, rgba(255, 253, 249, 0.25) 0%, rgba(250, 246, 240, 0.12) 100%),
+    url("assets/wedding-bg.jpg") center / cover no-repeat,
+    linear-gradient(155deg, #fcf9f3 0%, #f4ebdd 100%);
+  overflow: hidden;
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.wedding-layer.fade-out {
+  opacity: 0;
+  transform: scale(1.03);
+  pointer-events: none;
+}
+
+/* Subtle gold particles */
+.gold-particles {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    radial-gradient(circle at 15% 28%, rgba(197, 155, 95, 0.35) 1.5px, transparent 2px),
+    radial-gradient(circle at 82% 22%, rgba(197, 155, 95, 0.3) 2px, transparent 2.5px),
+    radial-gradient(circle at 68% 76%, rgba(197, 155, 95, 0.3) 1.5px, transparent 2px),
+    radial-gradient(circle at 25% 82%, rgba(197, 155, 95, 0.25) 2px, transparent 2.5px);
+  animation: shimmerFloat 7s ease-in-out infinite alternate;
+}
+
+@keyframes shimmerFloat {
+  0% { transform: translateY(0px); opacity: 0.65; }
+  100% { transform: translateY(-8px); opacity: 1; }
+}
+
+/* Container */
+.invitation-container {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 410px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 28px;
+}
+
+/* =========================================================
+   ENVELOPE & INVITATION CARD
+   ========================================================= */
+.envelope {
+  position: relative;
+  width: 100%;
+  max-width: 370px;
+  height: 315px;
+  perspective: 1100px;
+  margin-top: 12px;
+}
+
+.envelope-back {
+  position: absolute;
+  inset: 0;
+  top: 42px;
+  background: linear-gradient(180deg, #f7efe2 0%, #efe2ce 100%);
+  border-radius: 14px;
+  border: 1px solid rgba(197, 155, 95, 0.45);
+  box-shadow:
+    0 22px 45px rgba(88, 63, 30, 0.14),
+    0 4px 12px rgba(88, 63, 30, 0.08);
+  z-index: 1;
+}
+
+/* Inner Wedding Card */
+.wedding-card {
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  top: 14px;
+  bottom: 18px;
+  background: var(--paper);
+  border-radius: 10px;
+  padding: 10px;
+  border: 1px solid rgba(197, 155, 95, 0.55);
+  box-shadow: 0 8px 24px rgba(74, 52, 24, 0.1);
+  z-index: 2;
+  display: flex;
+  transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.85s ease;
+}
+
+.card-inner-border {
+  width: 100%;
+  border: 1px solid rgba(197, 155, 95, 0.45);
+  border-radius: 6px;
+  padding: 20px 18px 46px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  background:
+    radial-gradient(circle at 50% 0%, rgba(229, 202, 153, 0.16), transparent 65%),
+    var(--paper);
+}
+
+.card-eyebrow {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.28em;
+  color: var(--gold-dark);
+  margin-bottom: 6px;
+}
+
+.card-title {
+  font-family: "Great Vibes", "Cormorant Garamond", cursive;
+  font-size: clamp(2.15rem, 8.5vw, 2.65rem);
+  font-weight: 400;
+  line-height: 1.15;
+  background: linear-gradient(135deg, #a77938 0%, #d4af6e 50%, #9a6c2d 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  margin-bottom: 10px;
+}
+
+.gold-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 72%;
+  color: var(--gold);
+  margin-bottom: 12px;
+}
+
+.gold-divider span {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+}
+
+.card-message {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: clamp(1.06rem, 4.1vw, 1.18rem);
+  font-weight: 600;
+  line-height: 1.5;
+  color: var(--ink-soft);
+  max-width: 270px;
+}
+
+/* Front Pocket (V-shape overlapping lower half) */
+.envelope-pocket {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 145px;
+  z-index: 3;
+  border-radius: 0 0 14px 14px;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.envelope-pocket::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(170deg, #faf3e7 0%, #efe0c9 100%);
+  clip-path: polygon(0 0, 50% 42%, 100% 0, 100% 100%, 0 100%);
+  border-top: 1px solid rgba(197, 155, 95, 0.5);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7);
+}
+
+.envelope-pocket::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 1px solid rgba(197, 155, 95, 0.45);
+  border-top: none;
+  border-radius: 0 0 14px 14px;
+}
+
+/* Top Flap */
+.envelope-flap {
+  position: absolute;
+  top: 42px;
+  left: 0;
+  right: 0;
+  height: 128px;
+  z-index: 4;
+  transform-origin: top center;
+  transition: transform 0.75s cubic-bezier(0.4, 0, 0.2, 1);
+  pointer-events: none;
+}
+
+.envelope-flap::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, #f8f0e2 0%, #ebd9bd 100%);
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  filter: drop-shadow(0 3px 6px rgba(90, 62, 26, 0.14));
+}
+
+/* Gold Wax Seal */
+.wax-seal {
+  position: absolute;
+  left: 50%;
+  top: 152px;
+  transform: translate(-50%, -50%);
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 32% 30%, #e7c688 0%, var(--wax) 55%, var(--wax-deep) 100%);
+  box-shadow:
+    0 6px 14px rgba(88, 57, 16, 0.35),
+    inset 0 2px 4px rgba(255, 248, 225, 0.55),
+    inset 0 -3px 6px rgba(77, 47, 10, 0.4);
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.5s ease, opacity 0.45s ease;
+}
+
+.wax-seal-inner {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(255, 243, 214, 0.65);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff6e0;
+  box-shadow: inset 0 1px 3px rgba(77, 47, 10, 0.35);
+}
+
+/* Envelope Open Animation State */
+.envelope.is-opening .wax-seal {
+  transform: translate(-50%, -50%) scale(1.25);
+  opacity: 0;
+}
+
+.envelope.is-opening .envelope-flap {
+  transform: rotateX(175deg);
+  z-index: 1;
+}
+
+.envelope.is-opening .wedding-card {
+  transform: translateY(-68px) scale(1.03);
+  box-shadow: 0 20px 42px rgba(74, 52, 24, 0.2);
+}
+
+/* =========================================================
+   CTA BUTTON
+   ========================================================= */
+.cta-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.open-btn {
+  position: relative;
+  overflow: hidden;
+  border: none;
+  border-radius: 999px;
+  padding: 15px 38px;
+  min-height: 52px;
+  font-family: "Be Vietnam Pro", sans-serif;
+  font-size: 1.02rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  color: #fffdf9;
+  background: linear-gradient(135deg, #c59b5f 0%, #a87b3c 100%);
+  box-shadow:
+    0 10px 24px rgba(168, 123, 60, 0.34),
+    inset 0 1px 1px rgba(255, 255, 255, 0.45);
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.open-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 28px rgba(168, 123, 60, 0.42);
+}
+
+.open-btn:active {
+  transform: scale(0.97);
+}
+
+.open-btn:disabled {
+  opacity: 0.75;
+  cursor: default;
+}
+
+.btn-shimmer {
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 60%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.35), transparent);
+  transform: skewX(-20deg);
+  animation: btnShimmer 3s infinite;
+}
+
+@keyframes btnShimmer {
+  0% { left: -100%; }
+  45%, 100% { left: 150%; }
+}
+
+.cta-hint {
+  font-size: 0.82rem;
+  color: var(--ink-soft);
+  opacity: 0.8;
+}
+
+/* =========================================================
+   COUNTDOWN OVERLAY (3 SECONDS)
+   ========================================================= */
+.countdown-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(250, 246, 240, 0.94);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  animation: fadeIn 0.35s ease;
+}
+
+.countdown-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  text-align: center;
+  padding: 24px;
+}
+
+.countdown-label {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 1.45rem;
+  font-weight: 600;
+  color: var(--gold-dark);
+  letter-spacing: 0.04em;
+}
+
+.countdown-ring {
+  width: 112px;
+  height: 112px;
+  border-radius: 50%;
+  border: 3px solid rgba(197, 155, 95, 0.3);
+  border-top-color: var(--gold-dark);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--paper);
+  box-shadow: 0 12px 32px rgba(158, 116, 56, 0.16);
+  animation: ringPulse 1s ease-in-out infinite;
+}
+
+.countdown-number {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 3.4rem;
+  font-weight: 700;
+  color: var(--gold-dark);
+  line-height: 1;
+}
+
+.countdown-number.pop {
+  animation: numPop 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes ringPulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+}
+
+@keyframes numPop {
+  0% { transform: scale(0.5); opacity: 0.2; }
+  70% { transform: scale(1.18); opacity: 1; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+/* =========================================================
+   LAYER 2: FULLSCREEN TROLL SCREEN
+   ========================================================= */
+.troll-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  min-height: 100dvh;
+  width: 100%;
+  overflow-y: auto;
+  overflow-x: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: max(64px, env(safe-area-inset-top) + 48px) 18px max(28px, env(safe-area-inset-bottom));
+  background:
+    radial-gradient(circle at 50% 25%, #fff066 0%, transparent 45%),
+    linear-gradient(135deg, #ff3b3f 0%, #ff7b00 50%, #ff2e63 100%);
+  animation: trollFlashIn 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes trollFlashIn {
+  0% { opacity: 0; transform: scale(0.88); }
+  60% { opacity: 1; transform: scale(1.03); }
+  100% { opacity: 1; transform: scale(1); }
+}
+
+.confetti-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.emoji-rain {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 2;
+}
+
+.floating-emoji {
+  position: absolute;
+  top: -48px;
+  font-size: clamp(1.6rem, 6vw, 2.4rem);
+  user-select: none;
+  animation: emojiFall linear forwards;
+}
+
+@keyframes emojiFall {
+  0% {
+    transform: translateY(0) rotate(0deg) scale(0.9);
+    opacity: 1;
+  }
+  85% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(112dvh) rotate(340deg) scale(1.15);
+    opacity: 0;
+  }
+}
+
+/* Sound Toggle Button */
+.sound-toggle-btn {
+  position: fixed;
+  top: max(14px, env(safe-area-inset-top));
+  right: 14px;
+  z-index: 10;
+  border: 2px solid rgba(255, 255, 255, 0.8);
+  background: rgba(20, 20, 20, 0.65);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  color: #ffffff;
+  font-family: "Be Vietnam Pro", sans-serif;
+  font-size: 0.84rem;
+  font-weight: 700;
+  padding: 9px 14px;
+  border-radius: 999px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.25);
+  transition: transform 0.15s ease, background 0.2s ease;
+}
+
+.sound-toggle-btn:active {
+  transform: scale(0.95);
+}
+
+/* Troll Card */
+.troll-content {
+  position: relative;
+  z-index: 5;
+  width: 100%;
+  max-width: 440px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 16px;
+}
+
+.meme-frame {
+  width: clamp(200px, 56vw, 270px);
+  aspect-ratio: 1 / 1;
+  border-radius: 24px;
+  padding: 6px;
+  background: linear-gradient(135deg, #ffe600, #ffffff, #00f0ff);
+  box-shadow:
+    0 18px 40px rgba(0, 0, 0, 0.35),
+    0 0 0 4px rgba(255, 255, 255, 0.25);
+  animation: memeBounce 0.7s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.meme-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 18px;
+  display: block;
+}
+
+@keyframes memeBounce {
+  0% { transform: scale(0.3) rotate(-10deg); opacity: 0; }
+  70% { transform: scale(1.06) rotate(3deg); opacity: 1; }
+  100% { transform: scale(1) rotate(0deg); opacity: 1; }
+}
+
+.troll-headline {
+  font-family: "Be Vietnam Pro", sans-serif;
+  font-size: clamp(2.1rem, 9.5vw, 3.1rem);
+  font-weight: 900;
+  line-height: 1.08;
+  color: #ffe600;
+  text-transform: uppercase;
+  letter-spacing: 0.01em;
+  text-shadow:
+    0 4px 0 #8a0024,
+    0 8px 22px rgba(0, 0, 0, 0.45);
+  animation: shakePop 0.65s ease 0.15s both;
+}
+
+@keyframes shakePop {
+  0% { transform: scale(0.7); opacity: 0; }
+  45% { transform: scale(1.08) rotate(-2deg); opacity: 1; }
+  65% { transform: scale(1.02) rotate(2deg); }
+  85% { transform: scale(1) rotate(-1deg); }
+  100% { transform: scale(1) rotate(0deg); }
+}
+
+.troll-subtext {
+  font-family: "Be Vietnam Pro", sans-serif;
+  font-size: clamp(1.12rem, 4.6vw, 1.38rem);
+  font-weight: 700;
+  color: #ffffff;
+  background: rgba(0, 0, 0, 0.28);
+  padding: 10px 18px;
+  border-radius: 14px;
+  border: 1.5px solid rgba(255, 255, 255, 0.35);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.18);
+}
+
+.troll-actions {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  margin-top: 6px;
+}
+
+.share-btn {
+  width: 100%;
+  max-width: 320px;
+  min-height: 54px;
+  border: none;
+  border-radius: 999px;
+  padding: 14px 24px;
+  font-family: "Be Vietnam Pro", sans-serif;
+  font-size: 1.02rem;
+  font-weight: 800;
+  color: #1d150b;
+  background: linear-gradient(135deg, #fff04d 0%, #ffc800 100%);
+  box-shadow:
+    0 10px 24px rgba(0, 0, 0, 0.28),
+    0 4px 0 #c98a00;
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.share-btn:active {
+  transform: translateY(3px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25), 0 1px 0 #c98a00;
+}
+
+.replay-btn {
+  border: 1.5px solid rgba(255, 255, 255, 0.65);
+  background: rgba(255, 255, 255, 0.16);
+  color: #ffffff;
+  font-family: "Be Vietnam Pro", sans-serif;
+  font-size: 0.9rem;
+  font-weight: 600;
+  padding: 10px 20px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.replay-btn:hover {
+  background: rgba(255, 255, 255, 0.28);
+}
+
+/* =========================================================
+   TOAST NOTIFICATION
+   ========================================================= */
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: max(22px, env(safe-area-inset-bottom) + 12px);
+  transform: translate(-50%, 24px);
+  background: rgba(24, 24, 24, 0.92);
+  color: #ffffff;
+  font-size: 0.9rem;
+  font-weight: 600;
+  padding: 12px 20px;
+  border-radius: 999px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+  z-index: 50;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease, transform 0.25s ease;
+  text-align: center;
+  max-width: 90vw;
+}
+
+.toast.show {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}

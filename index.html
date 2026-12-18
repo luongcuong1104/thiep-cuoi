@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#FAF6F0" />
+
+  <title>💌 Thiệp mời lễ thành hôn</title>
+  <meta name="description" content="Trân trọng kính mời bạn đến chung vui cùng chúng mình!" />
+
+  <!-- Open Graph / Facebook / Messenger / Zalo -->
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="vi_VN" />
+  <meta property="og:url" content="https://luongcuong1104.github.io/thiep-cuoi/" />
+  <meta property="og:title" content="💌 Thiệp mời lễ thành hôn" />
+  <meta property="og:description" content="Trân trọng kính mời bạn đến chung vui cùng chúng mình!" />
+  <meta property="og:image" content="https://luongcuong1104.github.io/thiep-cuoi/assets/og-wedding-preview.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Thiệp mời lễ thành hôn sang trọng" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="💌 Thiệp mời lễ thành hôn" />
+  <meta name="twitter:description" content="Trân trọng kính mời bạn đến chung vui cùng chúng mình!" />
+  <meta name="twitter:image" content="https://luongcuong1104.github.io/thiep-cuoi/assets/og-wedding-preview.jpg" />
+
+  <!-- Inline SVG Favicon (Envelope with gold heart) -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23FAF6F0'/%3E%3Crect x='8' y='16' width='48' height='32' rx='4' fill='%23FFFDF9' stroke='%23C59B5F' stroke-width='3'/%3E%3Cpath d='M8 18l24 18 24-18' fill='none' stroke='%23C59B5F' stroke-width='3' stroke-linecap='round'/%3E%3Ccircle cx='32' cy='34' r='6' fill='%23B8863B'/%3E%3C/svg%3E" />
+
+  <!-- Google Fonts with display=swap for fast first paint -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800;900&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Great+Vibes&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- LAYER 1: LUXURY WEDDING INVITATION -->
+  <main id="weddingLayer" class="wedding-layer" aria-label="Thiệp mời lễ thành hôn">
+    <!-- Subtle floating gold dust -->
+    <div class="gold-particles" aria-hidden="true"></div>
+
+    <section class="invitation-container">
+      <!-- Luxury Envelope + Card -->
+      <div id="envelope" class="envelope" aria-hidden="false">
+        <div class="envelope-back"></div>
+
+        <!-- Inner Wedding Card -->
+        <article class="wedding-card">
+          <div class="card-inner-border">
+            <p class="card-eyebrow">SAVE THE DATE</p>
+            <h1 class="card-title">Wedding Invitation</h1>
+
+            <div class="gold-divider" aria-hidden="true">
+              <span></span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+              </svg>
+              <span></span>
+            </div>
+
+            <p class="card-message">
+              Trân trọng kính mời bạn đến tham dự lễ thành hôn của chúng mình
+            </p>
+          </div>
+        </article>
+
+        <!-- Envelope Front Pocket -->
+        <div class="envelope-pocket"></div>
+
+        <!-- Envelope Top Flap -->
+        <div class="envelope-flap"></div>
+
+        <!-- Gold Wax Seal -->
+        <div class="wax-seal" aria-hidden="true">
+          <div class="wax-seal-inner">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <!-- Open Invitation Button -->
+      <div class="cta-wrap">
+        <button id="openBtn" class="open-btn" type="button">
+          <span class="btn-shimmer" aria-hidden="true"></span>
+          <span class="btn-text">Mở thiệp mời</span>
+        </button>
+        <p class="cta-hint">Chạm để mở phong bì</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- COUNTDOWN OVERLAY (3 seconds) -->
+  <div id="countdownLayer" class="countdown-layer hidden" aria-live="polite">
+    <div class="countdown-box">
+      <p class="countdown-label">Đang mở thiệp mời...</p>
+      <div class="countdown-ring">
+        <span id="countdownNumber" class="countdown-number">3</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- LAYER 2: TROLL SCREEN (Content injected dynamically upon reveal) -->
+  <section id="trollLayer" class="troll-layer hidden" aria-label="Bất ngờ"></section>
+
+  <!-- Toast notification for copy link -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <!-- Local troll audio unlocked on user tap -->
+  <audio id="trollAudio" preload="auto" src="assets/troll-sound.wav"></audio>
+
+  <script src="app.js"></script>
+</body>
+</html>
